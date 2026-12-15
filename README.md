@@ -274,8 +274,8 @@ Receipts. Every row is real and every link still works. The first row predates G
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=leoyigit&theme=tokyonight&hide_border=true&background=00000000" />
-  <img alt="Contribution streak" src="https://streak-stats.demolab.com?user=leoyigit&theme=default&hide_border=true&background=00000000" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=leoyigit&starting_year=2020&theme=tokyonight&hide_border=true&background=00000000" />
+  <img alt="Contribution streak" src="https://streak-stats.demolab.com?user=leoyigit&starting_year=2020&theme=default&hide_border=true&background=00000000" />
 </picture>
 
 <br/><br/>
