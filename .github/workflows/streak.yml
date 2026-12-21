@@ -1,0 +1,45 @@
+name: Keep the streak going
+
+# A day with no contributions at all gets one empty commit dated that day.
+# Days with real work are left alone. The script looks back 3 days, because
+# GitHub often starts scheduled runs hours late; three runs a day for the same reason.
+
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 22:17 UTC+1: today, before midnight
+    - cron: "47 4 * * *"    # 05:47 UTC+1: yesterday, if the evening run was late or skipped
+    - cron: "17 13 * * *"   # 14:17 UTC+1: one more chance
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only say what it would do"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: streak
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fill empty days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          UTC_OFFSET: "+01:00"
+          DAYS_BACK: "3"
+        run: |
+          git config user.name "LeoDorian"
+          git config user.email "73404470+leoyigit@users.noreply.github.com"
+          python3 .github/streak.py
